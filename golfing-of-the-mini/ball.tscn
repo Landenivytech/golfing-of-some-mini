@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://61aykbgmxqje"]
+
+[ext_resource type="Script" path="res://ball.gd" id="1_6dkw8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0oal3"]
+bounce = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_3dgc6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_l2qji"]
+radius = 0.0497318
+
+[node name="Ball" type="RigidBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_0oal3")
+continuous_cd = true
+script = ExtResource("1_6dkw8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("SphereMesh_3dgc6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_l2qji")

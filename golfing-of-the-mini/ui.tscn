@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://cu1ttg18hfpc8"]
+
+[ext_resource type="FontFile" uid="uid://dbo6106w8j851" path="res://assets/Xolonium-Regular.ttf" id="1_6s2tm"]
+[ext_resource type="Script" path="res://ui.gd" id="1_78l6p"]
+[ext_resource type="Texture2D" uid="uid://bqubeyjgekuen" path="res://assets/bar_white.png" id="2_ks57l"]
+[ext_resource type="Texture2D" uid="uid://84diqvvirih3" path="res://assets/bar_green.png" id="3_yye5e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7vmob"]
+font_size = 80
+
+[sub_resource type="LabelSettings" id="LabelSettings_k1n37"]
+font = ExtResource("1_6s2tm")
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_dyfv1"]
+font = ExtResource("1_6s2tm")
+font_size = 30
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_78l6p")
+
+[node name="Message" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -207.5
+offset_top = -55.0
+offset_right = 207.5
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Get Ready!"
+label_settings = SubResource("LabelSettings_7vmob")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Shots" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Shots: 0"
+label_settings = SubResource("LabelSettings_k1n37")
+
+[node name="PowerLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Power"
+label_settings = SubResource("LabelSettings_dyfv1")
+
+[node name="PowerBar" type="TextureProgressBar" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+fill_mode = 3
+texture_under = ExtResource("2_ks57l")
+texture_progress = ExtResource("3_yye5e")

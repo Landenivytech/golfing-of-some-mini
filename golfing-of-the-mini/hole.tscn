@@ -1,0 +1,75 @@
+[gd_scene load_steps=12 format=3 uid="uid://bpwrnhsx7rnr7"]
+
+[ext_resource type="MeshLibrary" uid="uid://g7rie4nh5rkf" path="res://assets/golf_tiles.tres" id="1_go52a"]
+[ext_resource type="Script" path="res://hole.gd" id="1_x4n4l"]
+[ext_resource type="PackedScene" uid="uid://61aykbgmxqje" path="res://ball.tscn" id="2_05ecf"]
+[ext_resource type="PackedScene" uid="uid://dfo2t2o47og" path="res://arrow.tscn" id="4_5h1ji"]
+[ext_resource type="PackedScene" uid="uid://cu1ttg18hfpc8" path="res://ui.tscn" id="5_i508p"]
+[ext_resource type="PackedScene" uid="uid://bhpqwvp3mkehs" path="res://camera_gimbal.tscn" id="6_2bvvj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cf4u6"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_2k81v"]
+sky_material = SubResource("ProceduralSkyMaterial_cf4u6")
+
+[sub_resource type="Environment" id="Environment_esc0h"]
+background_mode = 2
+sky = SubResource("Sky_2k81v")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vulga"]
+rough = true
+bounce = 0.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wrjg1"]
+height = 0.25
+radius = 0.08
+
+[node name="first_hole" type="Node3D"]
+transform = Transform3D(1.00003, 0, 0, 0, 1.00003, 0, 0, 0, 1.00003, 0, 0, 0)
+script = ExtResource("1_x4n4l")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_esc0h")
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = ExtResource("1_go52a")
+physics_material = SubResource("PhysicsMaterial_vulga")
+cell_size = Vector3(1, 1, 1)
+data = {
+"cells": PackedInt32Array(65544, 65534, 1048599, 65542, 65534, 1048589, 65542, 65535, 1048596, 65542, 65533, 1441812, 65543, 65533, 1441797, 65543, 65535, 655365, 65541, 65535, 1048581, 65541, 65533, 5, 65541, 65534, 1441799, 65543, 65534, 1048583, 65540, 65535, 1, 65540, 65534, 0)
+}
+metadata/_editor_floor_ = Vector3(0, 1, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.292856, -0.903004, -0.314356, -0.932509, 0.19707, 0.302638, -0.211333, 0.38177, -0.899772, 6.80933, 4.16634, -8.58321)
+light_energy = 4.717
+light_angular_distance = 0.25
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
+[node name="Hole" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hole"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.50042, 1.39757, -0.501703)
+shape = SubResource("CylinderShape3D_wrjg1")
+
+[node name="Tee" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.03541, 1.73384, -1.57171)
+
+[node name="Ball" parent="." instance=ExtResource("2_05ecf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8891, 1.73273, -1.59157)
+
+[node name="UI" parent="." instance=ExtResource("5_i508p")]
+
+[node name="Arrow" parent="." instance=ExtResource("4_5h1ji")]
+
+[node name="CameraGimbal" parent="." instance=ExtResource("6_2bvvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+zoom_speed = 0.1
+
+[connection signal="body_entered" from="Ball" to="." method="_on_ball_body_entered"]
+[connection signal="stopped" from="Ball" to="." method="_on_ball_stopped"]
